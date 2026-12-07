@@ -1,0 +1,43 @@
+# Email triage settings. Paths are relative to the vault/repo root.
+
+# Gemini model. Check aistudio.google.com for models your free key can use,
+# and change this if the name stops working.
+model: gemini-2.5-flash
+
+lookback_days: 2           # how far back to scan the inbox each run
+max_emails_per_run: 25     # LLM calls per run (rate-limit guard)
+sleep_seconds: 6           # pause between LLM calls
+max_body_chars: 4000       # text sent to the LLM per email (after redaction)
+
+# Optional Gmail search to pre-filter, e.g. "category:primary".
+# Empty = whole inbox. Keep empty if you want job-alert emails (Part 2B).
+gmail_raw_query: ""
+
+store_categories: [IMPORTANT]    # saved as notes
+notify_categories: [IMPORTANT]   # Telegram push (if configured)
+
+# Senders on these domains are always IMPORTANT (LLM still writes the summary).
+# From headers can be spoofed: never click links in an email just because it was filed here.
+whitelist_domains:
+  - panimalar.ac.in
+  - rjeswin974@gmail.com
+  - hackerrank.com
+  - hackerearth.com
+  - mettl.com
+  - infosys.com
+  - hcltech.com
+  - capgemini.com
+  - tcs.com
+
+# Subjects containing any of these are always IMPORTANT.
+whitelist_subject_keywords:
+  - interview
+  - assessment
+  - offer letter
+  - shortlisted
+  - hall ticket
+  - joining
+  - onboarding
+
+attachment_ext: [".pdf", ".docx", ".png", ".jpg", ".jpeg"]
+max_attachment_mb: 10
