@@ -20,7 +20,6 @@ notify_categories: [IMPORTANT]   # Telegram push (if configured)
 # From headers can be spoofed: never click links in an email just because it was filed here.
 whitelist_domains:
   - panimalar.ac.in
-  - rjeswin974@gmail.com
   - hackerrank.com
   - hackerearth.com
   - mettl.com
